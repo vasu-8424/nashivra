@@ -22,11 +22,11 @@ const ECOSYSTEM_LINKS = [
   { label: "Nashivra Innovate", href: "#projects" },
 ] as const;
 
-/** Architectural footer over an unblurred city-crowd motion video stage + glass directory dock. */
+/** Architectural footer with responsive desktop full-bleed video and crisp mobile widescreen video stage. */
 export function Footer() {
   return (
     <footer className="relative w-full overflow-hidden bg-black text-[#feffff]">
-      {/* Full-bleed background video: rushing commuters with one poised figure facing the viewer */}
+      {/* Desktop & Tablet Full-Bleed Background Video (hidden on mobile where tall stack distorts 16:9 cover) */}
       <video
         autoPlay
         muted
@@ -35,25 +35,35 @@ export function Footer() {
         preload="metadata"
         poster="/assets/video/footer-crowd-poster.webp"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[66%_16%] sm:object-[66%_18%]"
+        className="pointer-events-none hidden md:block absolute inset-0 h-full w-full object-cover object-[66%_16%] lg:object-[66%_18%]"
       >
         <source src="/assets/video/footer-crowd.mp4" type="video/mp4" />
       </video>
 
-      {/* Directional navy contrast gradient: darker on left for text, clear window over center-right */}
+      {/* Subtle top-ambient dark navy gradient for mobile canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="md:hidden pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+        style={{
+          background:
+            "radial-gradient(80% 70% at 50% 0%, rgba(27, 104, 207, 0.22) 0%, rgba(8, 31, 62, 0.45) 50%, rgba(0, 0, 0, 0) 100%)",
+        }}
+      />
+
+      {/* Desktop & Tablet Directional Navy Scrim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute inset-0"
         style={{
           background:
             "linear-gradient(95deg, rgba(2, 10, 26, 0.84) 0%, rgba(4, 18, 44, 0.56) 44%, rgba(8, 31, 62, 0.14) 68%, rgba(2, 10, 26, 0.48) 100%)",
         }}
       />
 
-      {/* Top & bottom black vignette blending smoothly from Enquiry section & into bottom edge */}
+      {/* Desktop & Tablet Top & Bottom Vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none hidden md:block absolute inset-0"
         style={{
           background:
             "linear-gradient(180deg, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.08) 16%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0.86) 100%)",
@@ -70,20 +80,51 @@ export function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1366px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-10 sm:pb-12">
-        {/* Upper Clear Video Showcase Band (rushing crowd & sharp standing figure remain visible on right) */}
-        <div className="min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] flex flex-col justify-center pb-10 sm:pb-12">
-          <div className="max-w-xl space-y-5">
-            <p className="inline-flex items-center rounded-full border border-[#b4e3ef]/55 bg-[#04142d]/78 backdrop-blur-sm px-4 py-1.5 font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#b4e3ef] m-0">
+      <div className="relative z-10 mx-auto max-w-[1366px] px-4 sm:px-8 lg:px-12 pt-16 sm:pt-24 md:pt-28 pb-10 sm:pb-12">
+        {/* Mobile Framed Widescreen Video Showcase (keeps entire 16:9 rushing crowd + sharp standing person uncropped) */}
+        <div className="md:hidden mb-7">
+          <div className="relative w-full aspect-[16/10] overflow-hidden rounded-[22px] border border-white/25 shadow-[0_18px_44px_rgba(0,0,0,0.65)]">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/assets/video/footer-crowd-poster.webp"
+              aria-hidden="true"
+              className="h-full w-full object-cover object-[60%_44%]"
+            >
+              <source src="/assets/video/footer-crowd.mp4" type="video/mp4" />
+            </video>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(2,10,26,0.22) 0%, rgba(2,10,26,0.06) 45%, rgba(2,10,26,0.82) 100%)",
+              }}
+            />
+            <div className="absolute bottom-3.5 left-3.5 right-3.5">
+              <p className="inline-flex items-center rounded-full border border-[#b4e3ef]/55 bg-[#04142d]/82 backdrop-blur-sm px-3.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#b4e3ef] m-0">
+                CONTACT US — BE THE ONE WHO STANDS APART.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Upper Showcase Copy & CTAs (overlapping clear desktop stage, crisp directly under video on mobile) */}
+        <div className="md:min-h-[300px] lg:min-h-[340px] flex flex-col justify-center pb-9 sm:pb-12">
+          <div className="max-w-xl space-y-4 sm:space-y-5">
+            <p className="hidden md:inline-flex items-center rounded-full border border-[#b4e3ef]/55 bg-[#04142d]/78 backdrop-blur-sm px-4 py-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#b4e3ef] m-0">
               CONTACT US — BE THE ONE WHO STANDS APART.
             </p>
-            <h2 className="font-display font-normal text-3xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.025em] text-[#feffff] m-0 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+            <h2 className="font-display font-normal text-[30px] sm:text-5xl lg:text-[52px] leading-[1.08] tracking-[-0.025em] text-[#feffff] m-0 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
               In a fast-moving world,{" "}
               <span className="font-bold text-[#b4e3ef]">
                 build with clarity.
               </span>
             </h2>
-            <p className="font-mono-tech text-sm sm:text-base text-[#feffff]/90 leading-[1.65] m-0 max-w-lg drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+            <p className="font-mono-tech text-xs sm:text-base text-[#feffff]/90 leading-[1.65] m-0 max-w-lg drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
               {NASHIVRA_BRAND.name} · {NASHIVRA_BRAND.tagline}
             </p>
 
