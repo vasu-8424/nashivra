@@ -1,0 +1,193 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  --pdf-black: #000000;
+  --pdf-navy-deep: #081f3e;
+  --pdf-navy: #0d3467;
+  --pdf-navy-mid: #103e7c;
+  --pdf-royal: #1b68cf;
+  --pdf-electric: #2a74d2;
+  --pdf-cta: #006eef;
+  --pdf-cta-hover: #147df7;
+  --pdf-sky: #70ace1;
+  --pdf-sky-light: #87bee5;
+  --pdf-cyan: #b4e3ef;
+  --pdf-cyan-bright: #b5e3ef;
+  --pdf-white: #feffff;
+  --pdf-glass-border: rgba(255, 255, 255, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--pdf-black);
+  color: var(--pdf-white);
+}
+
+body {
+  background-color: var(--pdf-black);
+  color: var(--pdf-white);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 84px;
+}
+
+#hero {
+  scroll-margin-top: 0;
+}
+
+@layer base {
+  .font-display,
+  .font-display h1,
+  .font-display h2,
+  .font-display h3,
+  .font-display span {
+    font-family: "Open Sauce One", sans-serif;
+  }
+
+  .font-mono-tech,
+  .font-mono-tech p,
+  .font-mono-tech h3,
+  .font-mono-tech h4,
+  .font-mono-tech li,
+  .font-mono-tech span,
+  .font-mono-tech a {
+    font-family: "Fira Code", monospace;
+  }
+
+  .font-mono-tech p,
+  .font-mono-tech li,
+  .font-mono-tech a {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+  }
+}
+
+/* Exact PDF section gradients sampled from reference */
+.bg-hero-gradient {
+  background: linear-gradient(
+    180deg,
+    #b5e3ef 0%,
+    #70ace1 15%,
+    #2a74d2 30%,
+    #0d3467 50%,
+    #000000 68%,
+    #000000 100%
+  );
+}
+
+.bg-problem-card-gradient {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #081f3e 15%,
+    #103e7c 30%,
+    #1b68cf 50%,
+    #5899dc 70%,
+    #87bee5 85%,
+    #b4e3ef 100%
+  );
+}
+
+.bg-deep-card-gradient {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #081f3e 20%,
+    #103e7c 45%,
+    #1b68cf 75%,
+    #2a74d2 100%
+  );
+}
+
+.bg-grow-gradient {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 32%,
+    #0e3468 50%,
+    #2a74d2 70%,
+    #6fabe1 85%,
+    #b5e3ef 100%
+  );
+}
+
+.bg-offer-pill-gradient {
+  background: linear-gradient(
+    180deg,
+    #1c68cf 0%,
+    #337bd4 15%,
+    #4a8dd9 30%,
+    #68a5df 50%,
+    #86bde5 70%,
+    #9dd0ea 85%,
+    #b4e2ef 100%
+  );
+}
+
+.bg-packages-gradient {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #081f3e 15%,
+    #103e7c 30%,
+    #1b68cf 50%,
+    #5899dc 70%,
+    #87bee5 85%,
+    #b4e3ef 100%
+  );
+}
+
+.bg-package-card-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(253, 255, 255, 0.56) 0%,
+    rgba(215, 234, 253, 0.47) 15%,
+    rgba(178, 212, 250, 0.39) 30%,
+    rgba(129, 183, 248, 0.28) 50%,
+    rgba(77, 154, 243, 0.17) 70%,
+    rgba(35, 128, 243, 0.09) 85%,
+    rgba(0, 100, 255, 0.01) 100%
+  );
+}
+
+.bg-testimonials-gradient {
+  background: linear-gradient(
+    180deg,
+    #b5e3ef 0%,
+    #70ace1 15%,
+    #2a74d2 30%,
+    #0d3467 50%,
+    #000000 68%,
+    #000000 100%
+  );
+}
+
+.bg-contact-gradient {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #081f3e 15%,
+    #103e7c 30%,
+    #1b68cf 50%,
+    #5899dc 70%,
+    #87bee5 85%,
+    #b4e3ef 100%
+  );
+}

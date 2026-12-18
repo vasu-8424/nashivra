@@ -1,0 +1,43 @@
+{
+  "name": "nashivra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NASHIVRA — One Vision. Many Paths. Technology, software, education, and innovation platform.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "doctor": "astryx doctor --built .next",
+    "verify": "npm run typecheck && npm run build && npx astryx doctor --built .next"
+  },
+  "keywords": [
+    "nashivra",
+    "nextjs",
+    "software",
+    "education",
+    "innovation"
+  ],
+  "author": "Naveena Sunkara",
+  "license": "ISC",
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.28",
+    "@astryxdesign/core": "^0.7.28",
+    "@astryxdesign/theme-neutral": "^0.7.28",
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/open-sauce-one": "^5.3.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "framer-motion": "^15.0.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}
